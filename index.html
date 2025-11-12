@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fernandez Express - 50% OFF + Frete Grátis com PIX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- QR-code library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { primary: '#1a1a1a', accent: '#e74c3c', success: '#10b981' }, fontFamily: { heading: ['Montserrat', 'sans-serif'], body: ['Inter', 'sans-serif'] } } }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f8f9fa; }
+        h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+        .product-card { transition: all .3s; border: 1px solid #e5e7eb; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,.1); }
+        .zoom-container { overflow: hidden; border-radius: .5rem .5rem 0 0; }
+        .zoom-image { transition: transform .3s; }
+        .zoom-container:hover .zoom-image { transform: scale(1.05); }
+        .badge { @apply absolute top-2 left-2 bg-accent text-white px-2 py-1 rounded-full text-xs font-bold z-10; }
+        .original-price { @apply line-through text-gray-400; }
+        .final-price { @apply text-accent font-bold text-xl; }
+        .scroll-top { @apply fixed bottom-5 right-5 bg-accent text-white w-12 h-12 rounded-full flex items-center justify-center hidden z-50 cursor-pointer; }
+        .qr-container { @apply mx-auto max-w-xs; }
+        .pix-key { @apply font-mono bg-gray-100 p-2 rounded text-sm break-all; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <svg width="40" height="40" viewBox="0 0 48 48" class="mr-3 drop-shadow-md">
+                    <circle cx="24" cy="24" r="23" fill="#e74c3c" stroke="#fff" stroke-width="2"/>
+                    <path d="M18 14 L30 14 L28 28 Q24 32 20 28 Z" fill="#fff"/>
+                    <text x="24" y="38" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="6.5" font-weight="800">FERNANDEZ</text>
+                </svg>
+                <h1 class="text-xl font-bold">Fernandez Express</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="cartToggle" class="relative p-2 rounded hover:bg-gray-200">
+                    <i class="fas fa-shopping-cart text-lg"></i>
+                    <span id="cartCount" class="absolute -top-1 -right-1 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Título -->
+    <section class="bg-white py-4 border-b">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold">Bebidas</h2>
+            <p class="text-sm text-gray-500">50% OFF + Frete Grátis | Pague com PIX</p>
+        </div>
+    </section>
+
+    <!-- Grid de Combos -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- 1. Jack Daniel's -->
+            <article class="product-card rounded-lg overflow-hidden shadow-md" data-price="259.80">
+                <div class="relative">
+                    <div class="badge">PROMOÇÃO</div>
+                    <div class="zoom-container h-64">
+                        <img src="https://imgbox.com/PW054QcX" alt="Combo Jack Daniel's" class="zoom-image w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold mb-2">Combo Jack Daniel's Premium</h3>
+                    <p class="text-sm text-gray-600 mb-3">1L + 4 Red Bull + 6 Coco Quadrado + Gelo</p>
+                    <div class="space-y-1 mb-4">
+                        <span class="original-price">R$ 259,80</span>
+                        <span class="final-price">R$ 129,90</span>
+                    </div>
+                    <button class="add-to-cart w-full bg-accent text-white py-2 rounded hover:bg-red-600">Adicionar</button>
+                </div>
+            </article>
+
+            <!-- 2. Tanqueray -->
+            <article class="product-card rounded-lg overflow-hidden shadow-md" data-price="239.80">
+                <div class="relative">
+                    <div class="badge">MAIS VENDIDO</div>
+                    <div class="zoom-container h-64">
+                        <img src="https://imgbox.com/chlrzyOj" alt="Combo Tanqueray" class="zoom-image w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold mb-2">Combo Tanqueray Gin</h3>
+                    <p class="text-sm text-gray-600 mb-3">750ml + 4 Red Bull + 6 Coco Quadrado + Gelo</p>
+                    <div class="space-y-1 mb-4">
+                        <span class="original-price">R$ 239,80</span>
+                        <span class="final-price">R$ 119,90</span>
+                    </div>
+                    <button class="add-to-cart w-full bg-accent text-white py-2 rounded hover:bg-red-600">Adicionar</button>
+                </div>
+            </article>
+
+            <!-- 3. Smirnoff (placeholder) -->
+            <article class="product-card rounded-lg overflow-hidden shadow-md" data-price="199.80">
+                <div class="relative">
+                    <div class="badge">NOVO</div>
+                    <div class="zoom-container h-64">
+                        <img src="https://via.placeholder.com/600x600/ef4444/fff?text=SMIRNOFF+COMBO" alt="Combo Smirnoff" class="zoom-image w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold mb-2">Combo Smirnoff Vodka</h3>
+                    <p class="text-sm text-gray-600 mb-3">998ml + 4 Red Bull + 6 Coco Quadrado + Gelo</p>
+                    <div class="space-y-1 mb-4">
+                        <span class="original-price">R$ 199,80</span>
+                        <span class="final-price">R$ 99,90</span>
+                    </div>
+                    <button class="add-to-cart w-full bg-accent text-white py-2 rounded hover:bg-red-600">Adicionar</button>
+                </div>
+            </article>
+
+            <!-- 4. Johnnie Walker Black -->
+            <article class="product-card rounded-lg overflow-hidden shadow-md" data-price="339.80">
+                <div class="relative">
+                    <div class="badge">EXCLUSIVO</div>
+                    <div class="zoom-container h-64">
+                        <img src="https://imgbox.com/a5Q2KeHC" alt="Combo Johnnie Walker Black" class="zoom-image w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold mb-2">Combo Johnnie Walker Black</h3>
+                    <p class="text-sm text-gray-600 mb-3">1L + 4 Red Bull + 6 Coco Quadrado + Gelo</p>
+                    <div class="space-y-1 mb-4">
+                        <span class="original-price">R$ 339,80</span>
+                        <span class="final-price">R$ 169,90</span>
+                    </div>
+                    <button class="add-to-cart w-full bg-accent text-white py-2 rounded hover:bg-red-600">Adicionar</button>
+                </div>
+            </article>
+
+            <!-- 5. Bombay Sapphire (placeholder) -->
+            <article class="product-card rounded-lg overflow-hidden shadow-md" data-price="279.80">
+                <div class="relative">
+                    <div class="badge">PREMIUM</div>
+                    <div class="zoom-container h-64">
+                        <img src="https://via.placeholder.com/600x600/06b6d4/fff?text=BOMBAY+COMBO" alt="Combo Bombay Sapphire" class="zoom-image w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold mb-2">Combo Bombay Sapphire</h3>
+                    <p class="text-sm text-gray-600 mb-3">750ml + 4 Red Bull + 6 Coco Quadrado + Gelo</p>
+                    <div class="space-y-1 mb-4">
+                        <span class="original-price">R$ 279,80</span>
+                        <span class="final-price">R$ 139,90</span>
+                    </div>
+                    <button class="add-to-cart w-full bg-accent text-white py-2 rounded hover:bg-red-600">Adicionar</button>
+                </div>
+            </article>
+
+            <!-- 6. Absolut -->
+            <article class="product-card rounded-lg overflow-hidden shadow-md" data-price="249.80">
+                <div class="relative">
+                    <div class="badge">OFERTA</div>
+                    <div class="zoom-container h-64">
+                        <img src="https://imgbox.com/d5dRu0OS" alt="Combo Absolut" class="zoom-image w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold mb-2">Combo Absolut Vodka</h3>
+                    <p class="text-sm text-gray-600 mb-3">1L + 4 Red Bull + 6 Coco Quadrado + Gelo</p>
+                    <div class="space-y-1 mb-4">
+                        <span class="original-price">R$ 249,80</span>
+                        <span class="final-price">R$ 124,90</span>
+                    </div>
+                    <button class="add-to-cart w-full bg-accent text-white py-2 rounded hover:bg-red-600">Adicionar</button>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Carrinho Sidebar -->
+    <aside id="cartSidebar" class="fixed top-0 right-0 w-full md:w-96 h-full bg-white shadow-xl transform translate-x-full transition-transform z-50 overflow-y-auto">
+        <div class="p-4 flex flex-col h-full">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold">Seu Carrinho <span id="cartItemsCount">0</span></h3>
+                <button id="closeCart" class="text-gray-500"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div id="cartContent" class="flex-1 overflow-y-auto">
+                <div class="text-center py-12">
+                    <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-4"></i>
+                    <p class="text-gray-600 mb-2">Seu carrinho está vazio</p>
+                    <button onclick="document.getElementById('cartToggle').click()" class="bg-accent text-white px-6 py-2 rounded">Ver Produtos</button>
+                </div>
+            </div>
+
+            <div class="border-t pt-4 mt-auto">
+                <div class="flex justify-between mb-2"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+                <div class="flex justify-between text-success font-bold mb-2"><span>Frete</span><span>Grátis</span></div>
+                <div class="flex justify-between text-lg font-bold mb-4"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+
+                <button id="pixCheckout" class="w-full bg-success text-white py-3 rounded font-bold mb-2">Pagar com PIX</button>
+                <button id="whatsappCheckout" class="w-full bg-accent text-white py-3 rounded font-bold">Finalizar pelo WhatsApp</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <!-- Scroll Top -->
+    <button id="scrollTop" class="scroll-top"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- PIX Flutuante -->
+    <button id="pixBtn" class="fixed bottom-6 right-6 bg-success text-white p-4 rounded-full shadow-lg z-50 hover:scale-110">
+        <i class="fas fa-qrcode text-xl"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-6 mt-12">
+        <div class="container mx-auto px-4 text-center text-sm">
+            <p>&copy; 2025 Fernandez Express. Pagamentos seguros com PIX.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT CORRIGIDO ==================== -->
+    <script>
+        // ---------- Estado ----------
+        let cart = JSON.parse(localStorage.getItem('fernandezCart')) || [];
+
+        // ---------- UI ----------
+        const cartToggle   = document.getElementById('cartToggle');
+        const cartSidebar  = document.getElementById('cartSidebar');
+        const overlay      = document.getElementById('overlay');
+        const closeCartBtn = document.getElementById('closeCart');
+        const cartCountEl  = document.getElementById('cartCount');
+        const cartItemsEl  = document.getElementById('cartItemsCount');
+        const subtotalEl   = document.getElementById('cartSubtotal');
+        const totalEl      = document.getElementById('cartTotal');
+        const cartContent  = document.getElementById('cartContent');
+
+        // ---------- Funções do Carrinho ----------
+        function updateCartUI() {
+            const totalItems = cart.reduce((s, i) => s + i.quantity, 0);
+            const subtotal   = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+
+            cartCountEl.textContent = totalItems;
+            cartItemsEl.textContent = totalItems;
+            subtotalEl.textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+            totalEl.textContent    = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+
+            if (totalItems === 0) {
+                cartContent.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-4"></i>
+                        <p class="text-gray-600 mb-2">Seu carrinho está vazio</p>
+                        <button onclick="document.getElementById('cartToggle').click()" class="bg-accent text-white px-6 py-2 rounded">Ver Produtos</button>
+                    </div>`;
+                return;
+            }
+
+            cartContent.innerHTML = cart.map((item, idx) => `
+                <div class="flex justify-between items-center p-3 border-b">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gray-200 rounded mr-3 flex items-center justify-center text-xs font-bold">${item.name.split(' ')[1][0]}</div>
+                        <div>
+                            <h4 class="font-semibold text-sm">${item.name}</h4>
+                            <p class="text-xs text-gray-600">R$ ${item.price.toFixed(2)} × ${item.quantity}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-1">
+                        <button onclick="changeQty(${idx}, -1)" class="bg-gray-200 w-7 h-7 rounded">-</button>
+                        <span class="w-6 text-center">${item.quantity}</span>
+                        <button onclick="changeQty(${idx}, 1)" class="bg-gray-200 w-7 h-7 rounded">+</button>
+                        <button onclick="removeItem(${idx})" class="ml-2 text-red-500"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function changeQty(idx, delta) {
+            const newQty = cart[idx].quantity + delta;
+            if (newQty <= 0) { removeItem(idx); return; }
+            cart[idx].quantity = newQty;
+            saveAndUpdate();
+        }
+
+        function removeItem(idx) {
+            cart.splice(idx, 1);
+            saveAndUpdate();
+        }
+
+        function saveAndUpdate() {
+            localStorage.setItem('fernandezCart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        // ---------- Adicionar ao Carrinho ----------
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', e => {
+                const card = e.target.closest('.product-card');
+                const name = card.querySelector('h3').textContent.trim();
+                const original = parseFloat(card.dataset.price);
+                const price = original * 0.5;
+
+                const existing = cart.find(i => i.name === name);
+                if (existing) existing.quantity++;
+                else cart.push({ name, price, quantity: 1 });
+
+                saveAndUpdate();
+                alert(`${name} adicionado!`);
+            });
+        });
+
+        // ---------- Abrir/Fechar Carrinho ----------
+        cartToggle.addEventListener('click', () => {
+            cartSidebar.classList.remove('translate-x-full');
+            overlay.classList.remove('hidden');
+        });
+        closeCartBtn.addEventListener('click', () => closeSidebar());
+        overlay.addEventListener('click', () => closeSidebar());
+        function closeSidebar() {
+            cartSidebar.classList.add('translate-x-full');
+            overlay.classList.add('hidden');
+        }
+
+        // ---------- Scroll Top ----------
+        const scrollBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            scrollBtn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+        });
+        scrollsBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+        // ---------- PIX CHECKOUT ----------
+        const pixBtn = document.getElementById('pixBtn');
+        const pixCheckoutBtn = document.getElementById('pixCheckout');
+        const whatsappBtn = document.getElementById('whatsappCheckout');
+
+        // Chave PIX (substitua pela sua real)
+        const PIX_KEY = 'fd56abd21-36a2-4a14-b4cf-52e04f676bf9';
+
+        function buildPixPayload() {
+            const total = cart.reduce((s,i)=>s + i.price*i.quantity, 0).toFixed(2);
+            const items = cart.map(i=>`${i.name} × ${i.quantity}`).join('%0A');
+            return `pix://pay?key=${PIX_KEY}&amount=${total}&description=${encodeURIComponent('Pedido Fernandez Express')}&items=${encodeURIComponent(items)}`;
+        }
+
+        function showQR() {
+            const payload = buildPixPayload();
+            const qrDiv = document.createElement('div');
+            qrDiv.innerHTML = `
+                <div class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+                    <div class="bg-white rounded-lg p-6 max-w-sm w-full text-center">
+                        <h3 class="font-bold mb-4">Escaneie para pagar</h3>
+                        <div id="qrCode" class="qr-container mb-4"></div>
+                        <p class="pix-key mb-2">${PIX_KEY}</p>
+                        <p class="text-sm text-gray-600 mb-4">Total: R$ ${cart.reduce((s,i)=>s+i.price*i.quantity,0).toFixed(2)}</p>
+                        <button onclick="this.parentElement.parentElement.remove()" class="bg-gray-300 text-gray-800 px-4 py-2 rounded">Fechar</button>
+                    </div>
+                </div>`;
+            document.body.appendChild(qrDiv);
+            QRCode.toCanvas(document.getElementById('qrCode'), payload, {width: 200, margin: 2}, err => { if (err) console.error(err); });
+        }
+
+        pixCheckoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) return alert('Carrinho vazio!');
+            showQR();
+        });
+
+        pixBtn.addEventListener('click', () => {
+            if (cart.length === 0) return alert('Adicione itens primeiro!');
+            showQR();
+        });
+
+        // ---------- WhatsApp ----------
+        whatsappBtn.addEventListener('click', () => {
+            if (cart.length === 0) return alert('Carrinho vazio!');
+            const total = cart.reduce((s,i)=>s + i.price*i.quantity, 0).toFixed(2);
+            const itens = cart.map(i=>`*${i.name}* × ${i.quantity} - R$ ${(i.price*i.quantity).toFixed(2)}`).join('%0A');
+            const msg = `*_PEDIDO FERNANDEZ EXPRESS_*%0A%0A${itens}%0A%0A*Subtotal:* R$ ${total}%0A*Frete:* Grátis%0A*Total:* R$ ${total}%0A%0AEnvie o comprovante PIX!`;
+            window.open(`https://wa.me/551196929509?text=${msg}`, '_blank'); // <<< SUBSTITUA PELO SEU NÚMERO
+            // Limpa carrinho após envio
+            cart = [];
+            localStorage.removeItem('fernandezCart');
+            updateCartUI();
+            closeSidebar();
+        });
+
+        // ---------- Inicialização ----------
+        updateCartUI();
+    </script>
+</body>
+</html>
